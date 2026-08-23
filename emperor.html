@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Империя Гиперион — Кабинет Императора</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <header id="main-header">
+            <div class="logo">
+                <img src="assets/flag.png" alt="Флаг" class="header-flag">
+                <span class="emblem">⚜️</span>
+                <span class="title">ИМПЕРИЯ ГИПЕРИОН</span>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="planet.html" class="nav-link">🌍 Планета</a>
+                <a href="passport.html" class="nav-link">🛂 Паспорт</a>
+                <a href="constitution.html" class="nav-link">📜 Конституция</a>
+                <a href="government.html" class="nav-link">🏛 Правительство</a>
+                <a href="treasury.html" class="nav-link">💰 Казначейство</a>
+                <a href="imperium-link.html" class="nav-link">💬 Империум Линк</a>
+                <a href="market.html" class="nav-link">🏪 Рынок</a>
+                <a href="emperor.html" class="nav-link active emperor-link">👑 Кабинет</a>
+            </nav>
+
+            <div class="user-menu">
+                <div class="user-profile">
+                    <div class="avatar-mini">👑</div>
+                    <div class="user-info">
+                        <span class="user-name">Император</span>
+                        <span class="user-rank">Верховный</span>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Выйти</button>
+            </div>
+        </header>
+
+        <main id="emperor-dashboard">
+            <div class="emperor-container">
+                <h1 class="emperor-title">👑 Кабинет Императора</h1>
+                
+                <div class="emperor-tabs">
+                    <button class="emperor-tab active" onclick="showEmperorTab('overview')">📊 Обзор</button>
+                    <button class="emperor-tab" onclick="showEmperorTab('citizens')">👥 Граждане</button>
+                    <button class="emperor-tab" onclick="showEmperorTab('applications')">📋 Заявки</button>
+                    <button class="emperor-tab" onclick="showEmperorTab('news')">📰 Новости</button>
+                    <button class="emperor-tab" onclick="showEmperorTab('provinces')">🏛 Провинции</button>
+                    <button class="emperor-tab" onclick="showEmperorTab('treasury')">💰 Казначейство</button>
+                    <button class="emperor-tab" onclick="showEmperorTab('market')">🏪 Рынок</button>
+                </div>
+                
+                <!-- Обзор -->
+                <div class="emperor-panel active" id="panel-overview">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>👥 Граждане</h3>
+                            <p id="total-citizens">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>📋 Заявки</h3>
+                            <p id="pending-applications">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>🏛 Провинции</h3>
+                            <p id="total-provinces">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>💰 Баланс казны</h3>
+                            <p id="treasury-balance">0 HYPER</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Граждане -->
+                <div class="emperor-panel" id="panel-citizens">
+                    <h2>Управление гражданами</h2>
+                    <div class="citizens-list" id="citizens-list"></div>
+                </div>
+                
+                <!-- Заявки -->
+                <div class="emperor-panel" id="panel-applications">
+                    <h2>Заявки на гражданство</h2>
+                    <div class="applications-list" id="applications-list"></div>
+                </div>
+                
+                <!-- Новости -->
+                <div class="emperor-panel" id="panel-news">
+                    <h2>Публикация новостей</h2>
+                    <form onsubmit="publishNews(event)" class="emperor-form">
+                        <div class="form-group">
+                            <label>Заголовок</label>
+                            <input type="text" id="news-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Содержание</label>
+                            <textarea id="news-content" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-gold">Опубликовать</button>
+                    </form>
+                    
+                    <div class="news-list" id="news-list"></div>
+                </div>
+                
+                <!-- Провинции -->
+                <div class="emperor-panel" id="panel-provinces">
+                    <h2>Управление провинциями</h2>
+                    <form onsubmit="createProvince(event)" class="emperor-form">
+                        <div class="form-group">
+                            <label>Название провинции</label>
+                            <input type="text" id="province-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea id="province-description" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn-gold">Создать</button>
+                    </form>
+                    
+                    <div class="provinces-list" id="provinces-list"></div>
+                </div>
+                
+                <!-- Казначейство -->
+                <div class="emperor-panel" id="panel-treasury">
+                    <h2>Управление казначейством</h2>
+                    <div class="treasury-controls">
+                        <button class="btn-gold" onclick="issueCurrency()">💰 Выпустить валюту</button>
+                        <button class="btn-gold" onclick="distributeSalary()">💵 Выдать зарплату</button>
+                    </div>
+                    <div class="transactions-list" id="transactions-list"></div>
+                </div>
+                
+                <!-- Рынок -->
+                <div class="emperor-panel" id="panel-market">
+                    <h2>Управление рынком</h2>
+                    <form onsubmit="addMarketItem(event)" class="emperor-form">
+                        <div class="form-group">
+                            <label>Название товара</label>
+                            <input type="text" id="item-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea id="item-description" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Цена (HYPER)</label>
+                            <input type="number" id="item-price" required>
+                        </div>
+                        <button type="submit" class="btn-gold">Добавить</button>
+                    </form>
+                    
+                    <div class="market-items-list" id="market-items-list"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/emperor.js"></script>
+</body>
+</html>

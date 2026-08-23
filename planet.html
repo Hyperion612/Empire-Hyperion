@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Империя Гиперион — Планета</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <header id="main-header">
+            <div class="logo">
+                <img src="assets/flag.png" alt="Флаг" class="header-flag">
+                <span class="emblem">⚜️</span>
+                <span class="title">ИМПЕРИЯ ГИПЕРИОН</span>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="planet.html" class="nav-link active">🌍 Планета</a>
+                <a href="passport.html" class="nav-link">🛂 Паспорт</a>
+                <a href="constitution.html" class="nav-link">📜 Конституция</a>
+                <a href="government.html" class="nav-link">🏛 Правительство</a>
+                <a href="treasury.html" class="nav-link">💰 Казначейство</a>
+                <a href="imperium-link.html" class="nav-link">💬 Империум Линк</a>
+                <a href="market.html" class="nav-link">🏪 Рынок</a>
+                <a href="emperor.html" class="nav-link emperor-link" style="display:none;">👑 Кабинет</a>
+            </nav>
+
+            <div class="user-menu">
+                <div class="user-profile">
+                    <div class="avatar-mini" id="user-avatar">👤</div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Гражданин</span>
+                        <span class="user-rank" id="user-rank">Новичок</span>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Выйти</button>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <div id="planet-container">
+                <canvas id="planet-canvas"></canvas>
+                
+                <div class="planet-hud">
+                    <div class="flag-widget">
+                        <img src="assets/flag.png" alt="Флаг Империи">
+                        <div class="flag-info">
+                            <h4>Империя Гиперион</h4>
+                            <p>Основана 01.01.2026</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hud-top-left">
+                        <div class="stat-card">
+                            <h4>Население</h4>
+                            <span id="population-count">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Территории</h4>
+                            <span id="province-count">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="hud-bottom-center">
+                        <button class="enter-city-btn" onclick="enterCapital()">
+                            🏛 Войти в Столицу
+                        </button>
+                    </div>
+                    
+                    <div class="hud-right">
+                        <div class="news-ticker">
+                            <h4>📡 Имперские новости</h4>
+                            <div class="ticker-content" id="news-ticker">
+                                <p>Загрузка новостей...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/planet.js"></script>
+</body>
+</html>

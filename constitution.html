@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Империя Гиперион — Конституция</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <header id="main-header">
+            <div class="logo">
+                <img src="assets/flag.png" alt="Флаг" class="header-flag">
+                <span class="emblem">⚜️</span>
+                <span class="title">ИМПЕРИЯ ГИПЕРИОН</span>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="planet.html" class="nav-link">🌍 Планета</a>
+                <a href="passport.html" class="nav-link">🛂 Паспорт</a>
+                <a href="constitution.html" class="nav-link active">📜 Конституция</a>
+                <a href="government.html" class="nav-link">🏛 Правительство</a>
+                <a href="treasury.html" class="nav-link">💰 Казначейство</a>
+                <a href="imperium-link.html" class="nav-link">💬 Империум Линк</a>
+                <a href="market.html" class="nav-link">🏪 Рынок</a>
+                <a href="emperor.html" class="nav-link emperor-link" style="display:none;">👑 Кабинет</a>
+            </nav>
+
+            <div class="user-menu">
+                <div class="user-profile">
+                    <div class="avatar-mini" id="user-avatar">👤</div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Гражданин</span>
+                        <span class="user-rank" id="user-rank">Новичок</span>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Выйти</button>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <div class="constitution-container">
+                <h2 class="page-title">Конституция Империи Гиперион</h2>
+                
+                <div class="constitution-document">
+                    <div class="document-header">
+                        <img src="assets/flag.png" alt="Флаг" class="document-flag">
+                        <h1>ОСНОВНОЙ ЗАКОН</h1>
+                        <p>Принята Верховным Советом 01.01.2026</p>
+                    </div>
+                    
+                    <div class="chapter">
+                        <h3>Глава 1. Основы Государственного Строя</h3>
+                        <div class="article">
+                            <span class="article-number">Статья 1.</span>
+                            <p>Империя Гиперион есть суверенное цифровое государство, основанное на принципах Порядка, Справедливости и Равновесия.</p>
+                        </div>
+                        <div class="article">
+                            <span class="article-number">Статья 2.</span>
+                            <p>Власть в Империи принадлежит Императору и осуществляется через Верховный Совет.</p>
+                        </div>
+                        <div class="article">
+                            <span class="article-number">Статья 3.</span>
+                            <p>Гражданство Империи является добровольным и может быть получено каждым, разделяющим её ценности.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chapter">
+                        <h3>Глава 2. Права и Обязанности Граждан</h3>
+                        <div class="article">
+                            <span class="article-number">Статья 10.</span>
+                            <p>Каждый гражданин имеет право на защиту своей личности и собственности.</p>
+                        </div>
+                        <div class="article">
+                            <span class="article-number">Статья 11.</span>
+                            <p>Каждый гражданин обязан соблюдать законы Империи и уважать других граждан.</p>
+                        </div>
+                        <div class="article">
+                            <span class="article-number">Статья 12.</span>
+                            <p>Свобода слова гарантируется, за исключением призывов к нарушению порядка.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chapter">
+                        <h3>Глава 3. Экономическая Система</h3>
+                        <div class="article">
+                            <span class="article-number">Статья 20.</span>
+                            <p>Единственной валютой Империи является HYPER.</p>
+                        </div>
+                        <div class="article">
+                            <span class="article-number">Статья 21.</span>
+                            <p>Частная собственность неприкосновенна.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chapter">
+                        <h3>Глава 4. Судебная Власть</h3>
+                        <div class="article">
+                            <span class="article-number">Статья 30.</span>
+                            <p>Правосудие осуществляется Верховным Судом Империи.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/navigation.js"></script>
+</body>
+</html>

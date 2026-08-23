@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Империя Гиперион — Империум Линк</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <header id="main-header">
+            <div class="logo">
+                <img src="assets/flag.png" alt="Флаг" class="header-flag">
+                <span class="emblem">⚜️</span>
+                <span class="title">ИМПЕРИЯ ГИПЕРИОН</span>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="planet.html" class="nav-link">🌍 Планета</a>
+                <a href="passport.html" class="nav-link">🛂 Паспорт</a>
+                <a href="constitution.html" class="nav-link">📜 Конституция</a>
+                <a href="government.html" class="nav-link">🏛 Правительство</a>
+                <a href="treasury.html" class="nav-link">💰 Казначейство</a>
+                <a href="imperium-link.html" class="nav-link active">💬 Империум Линк</a>
+                <a href="market.html" class="nav-link">🏪 Рынок</a>
+                <a href="emperor.html" class="nav-link emperor-link" style="display:none;">👑 Кабинет</a>
+            </nav>
+
+            <div class="user-menu">
+                <div class="user-profile">
+                    <div class="avatar-mini" id="user-avatar">👤</div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Гражданин</span>
+                        <span class="user-rank" id="user-rank">Новичок</span>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Выйти</button>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <div class="messenger-container">
+                <!-- Левая панель: список чатов -->
+                <div class="messenger-sidebar">
+                    <div class="messenger-header">
+                        <h3>💬 Империум Линк</h3>
+                        <div class="messenger-header-actions">
+                            <button class="new-chat-btn" onclick="showNewChatModal()" title="Новый чат">✏️</button>
+                            <button class="settings-chat-btn" onclick="showChatSettings()" title="Настройки">⚙️</button>
+                        </div>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="🔍 Поиск чатов и граждан..." id="chat-search" oninput="searchChats(this.value)">
+                    </div>
+                    
+                    <div class="chat-tabs">
+                        <button class="chat-tab active" onclick="filterChats('all')">Все</button>
+                        <button class="chat-tab" onclick="filterChats('channels')">Каналы</button>
+                        <button class="chat-tab" onclick="filterChats('groups')">Группы</button>
+                        <button class="chat-tab" onclick="filterChats('private')">Личные</button>
+                    </div>
+                    
+                    <div class="chat-list" id="chat-list">
+                        <!-- Чаты загружаются динамически -->
+                    </div>
+                </div>
+                
+                <!-- Центральная панель: сообщения -->
+                <div class="messenger-main">
+                    <div class="chat-header">
+                        <div class="chat-title">
+                            <span class="chat-icon" id="chat-icon">📢</span>
+                            <div>
+                                <h3 id="current-chat-title">Выберите чат</h3>
+                                <p id="current-chat-info">Начните общение</p>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button onclick="voiceCall()" title="Голосовой вызов">📞</button>
+                            <button onclick="videoCall()" title="Видеовызов">🎥</button>
+                            <button onclick="searchInChat()" title="Поиск в чате">🔍</button>
+                            <button onclick="showChatInfo()" title="Информация">ℹ️</button>
+                        </div>
+                    </div>
+                    
+                    <div class="messages-container" id="messages">
+                        <div class="empty-chat">
+                            <div class="empty-chat-icon">💬</div>
+                            <p>Выберите чат для начала общения</p>
+                        </div>
+                    </div>
+                    
+                    <div class="message-input-area">
+                        <div class="message-toolbar">
+                            <button onclick="attachFile()" title="Прикрепить файл">📎</button>
+                            <button onclick="addEmoji()" title="Эмодзи">😊</button>
+                        </div>
+                        <div class="message-input">
+                            <textarea id="message-input" placeholder="Введите сообщение..." rows="1" onkeydown="handleMessageInput(event)"></textarea>
+                            <button class="send-btn" onclick="sendMessage()" title="Отправить">➤</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Правая панель: информация о чате -->
+                <div class="messenger-info" id="messenger-info" style="display:none;">
+                    <div class="info-header">
+                        <h3>Информация</h3>
+                        <button onclick="hideChatInfo()">✕</button>
+                    </div>
+                    <div class="info-content" id="chat-info-content">
+                        <!-- Информация о чате -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Модальное окно нового чата -->
+    <div class="modal-overlay" id="new-chat-modal" style="display:none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Создать новый чат</h3>
+                <button onclick="closeNewChatModal()">✕</button>
+            </div>
+            <div class="modal-content">
+                <div class="form-group">
+                    <label>Тип чата</label>
+                    <select id="new-chat-type" onchange="toggleChatType()">
+                        <option value="private">Личное сообщение</option>
+                        <option value="group">Группа</option>
+                        <option value="channel">Канал</option>
+                    </select>
+                </div>
+                <div class="form-group" id="recipient-group">
+                    <label>Выберите гражданина</label>
+                    <select id="chat-recipient">
+                        <!-- Граждане загружаются динамически -->
+                    </select>
+                </div>
+                <div class="form-group" id="chat-name-group" style="display:none;">
+                    <label>Название</label>
+                    <input type="text" id="chat-name" placeholder="Введите название">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-dark" onclick="closeNewChatModal()">Отмена</button>
+                <button class="btn-gold" onclick="createNewChat()">Создать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно эмодзи -->
+    <div class="emoji-picker" id="emoji-picker" style="display:none;">
+        <div class="emoji-grid">
+            <button onclick="insertEmoji('😊')">😊</button>
+            <button onclick="insertEmoji('😂')">😂</button>
+            <button onclick="insertEmoji('❤️')">❤️</button>
+            <button onclick="insertEmoji('👍')">👍</button>
+            <button onclick="insertEmoji('🎉')">🎉</button>
+            <button onclick="insertEmoji('⚡')">⚡</button>
+            <button onclick="insertEmoji('🔥')">🔥</button>
+            <button onclick="insertEmoji('💯')">💯</button>
+            <button onclick="insertEmoji('🏛')">🏛</button>
+            <button onclick="insertEmoji('⚜️')">⚜️</button>
+            <button onclick="insertEmoji('📢')">📢</button>
+            <button onclick="insertEmoji('💬')">💬</button>
+            <button onclick="insertEmoji('🤝')">🤝</button>
+            <button onclick="insertEmoji('✨')">✨</button>
+            <button onclick="insertEmoji('🌟')">🌟</button>
+            <button onclick="insertEmoji('💪')">💪</button>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/messenger.js"></script>
+</body>
+</html>

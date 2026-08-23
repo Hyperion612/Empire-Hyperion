@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Империя Гиперион — Паспорт</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <header id="main-header">
+            <div class="logo">
+                <img src="assets/flag.png" alt="Флаг" class="header-flag">
+                <span class="emblem">⚜️</span>
+                <span class="title">ИМПЕРИЯ ГИПЕРИОН</span>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="planet.html" class="nav-link">🌍 Планета</a>
+                <a href="passport.html" class="nav-link active">🛂 Паспорт</a>
+                <a href="constitution.html" class="nav-link">📜 Конституция</a>
+                <a href="government.html" class="nav-link">🏛 Правительство</a>
+                <a href="treasury.html" class="nav-link">💰 Казначейство</a>
+                <a href="imperium-link.html" class="nav-link">💬 Империум Линк</a>
+                <a href="market.html" class="nav-link">🏪 Рынок</a>
+                <a href="emperor.html" class="nav-link emperor-link" style="display:none;">👑 Кабинет</a>
+            </nav>
+
+            <div class="user-menu">
+                <div class="user-profile">
+                    <div class="avatar-mini" id="user-avatar">👤</div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Гражданин</span>
+                        <span class="user-rank" id="user-rank">Новичок</span>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Выйти</button>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <div class="passport-container">
+                <h2 class="page-title">Электронный Паспорт Гражданина</h2>
+                
+                <div class="passport-card" id="passport-card">
+                    <div class="watermark-flag">
+                        <img src="assets/flag.png" alt="Флаг">
+                    </div>
+                    
+                    <div class="passport-header">
+                        <div class="passport-title">
+                            <img src="assets/flag.png" alt="Флаг" class="passport-flag">
+                            <div>
+                                <h3>ИМПЕРИЯ ГИПЕРИОН</h3>
+                                <p>ЦИФРОВОЙ ПАСПОРТ ГРАЖДАНИНА</p>
+                            </div>
+                        </div>
+                        <div class="passport-rank" id="passport-rank-display">РАНГ: НОВИЧОК</div>
+                    </div>
+                    
+                    <div class="passport-body">
+                        <div class="passport-photo">
+                            <div class="photo-placeholder" id="citizen-photo">👤</div>
+                            <div class="photo-overlay">✊</div>
+                        </div>
+                        
+                        <div class="passport-info">
+                            <div class="info-row">
+                                <span class="info-label">Имя:</span>
+                                <span class="info-value" id="passport-name">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">ID:</span>
+                                <span class="info-value" id="passport-id">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Провинция:</span>
+                                <span class="info-value" id="passport-province">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Дата регистрации:</span>
+                                <span class="info-value" id="registration-date">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Действителен до:</span>
+                                <span class="info-value" id="expiry-date">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Уровень Света:</span>
+                                <span class="info-value" id="light-level">0 / 5.0</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Баланс:</span>
+                                <span class="info-value" id="hyper-balance">0 HYPER</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="passport-footer">
+                        <div class="qr-code" id="passport-qr"></div>
+                        <div class="passport-slogan">
+                            «Свет ведёт тебя. Порядок защищает. Равновесие хранит»
+                        </div>
+                        <div class="passport-signature">
+                            <div class="signature-line"></div>
+                            <p>Император Гипериона</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="passport-actions">
+                    <button class="btn-gold" onclick="renewPassport()">🔄 Обновить паспорт</button>
+                    <button class="btn-silver" onclick="downloadPassport()">📥 Скачать PDF</button>
+                    <button class="btn-dark" onclick="sharePassport()">🔗 Поделиться</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/passport.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Империя Гиперион — Вход</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+    <div id="auth-container">
+        <div class="auth-box">
+            <div class="flag-container">
+                <img src="assets/flag.png" alt="Флаг Империи Гиперион" id="auth-flag">
+            </div>
+            
+            <h1 class="imperial-title">ИМПЕРИЯ ГИПЕРИОН</h1>
+            <p class="motto">«Порядок. Справедливость. Равновесие»</p>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login" onclick="showAuthForm('login')">Вход</button>
+                <button class="auth-tab" id="tab-register" onclick="showAuthForm('register')">Регистрация</button>
+            </div>
+            
+            <!-- Форма входа -->
+            <form id="login-form" class="auth-form active" onsubmit="login(event)">
+                <h3 class="form-title">Вход в Империю</h3>
+                <div class="form-group">
+                    <label>ID Гражданина</label>
+                    <input type="text" id="login-id" placeholder="HIT-XXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="login-password" placeholder="Введите пароль" required>
+                </div>
+                <button type="submit" class="btn-gold btn-block">Войти в Империю</button>
+                <p class="auth-hint">Для теста: ID: HIT-00000, Пароль: imperator2026</p>
+            </form>
+            
+            <!-- Форма регистрации -->
+            <form id="register-form" class="auth-form" onsubmit="register(event)">
+                <h3 class="form-title">Заявка на гражданство</h3>
+                
+                <div class="form-section">
+                    <h4>👤 Личные данные</h4>
+                    
+                    <div class="form-group">
+                        <label>Имя и Фамилия</label>
+                        <input type="text" id="reg-name" placeholder="Например: Александр Волков" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Дата рождения</label>
+                        <input type="date" id="reg-birthdate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="reg-email" placeholder="example@email.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h4>🏛 Выбор провинции</h4>
+                    
+                    <div class="form-group">
+                        <label>Желаемая провинция</label>
+                        <select id="reg-province" required>
+                            <option value="">Выберите провинцию</option>
+                            <option value="Столица">Столица — центр Империи</option>
+                            <option value="Агор">Агор — культурный центр</option>
+                            <option value="Арсенал">Арсенал — военная провинция</option>
+                            <option value="Рынок">Рынок — торговая провинция</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h4>🔐 Безопасность</h4>
+                    
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" id="reg-password" placeholder="Минимум 6 символов" required minlength="6">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Подтвердите пароль</label>
+                        <input type="password" id="reg-password-confirm" placeholder="Повторите пароль" required minlength="6">
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h4>📜 Согласие</h4>
+                    
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="reg-agree" required>
+                            Я принимаю <a href="constitution.html" target="_blank">Конституцию Империи Гиперион</a>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="reg-data-agree" required>
+                            Я согласен на обработку персональных данных
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-gold btn-block">📋 Подать заявку на гражданство</button>
+                <p class="auth-hint">После одобрения Императором вы получите ID гражданина</p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
